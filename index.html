@@ -4,14 +4,84 @@
 <meta charset="UTF-8">
 <title>Career Compass</title>
 <style>
-body { margin:0; font-family:'Segoe UI'; background:linear-gradient(135deg,#8CC4CF,#4AA39E);}
-.header { background:linear-gradient(135deg,#2bc0e4,#5ee7df); padding:15px; text-align:center; color:white; font-size:28px; font-weight:bold;}
-.container { padding:40px;}
-.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:30px; justify-items:center;}
-.card { width:200px; min-height:220px; background:rgba(255,255,255,0.7); border-radius:20px; padding:18px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.2); cursor:pointer; transition:0.3s;}
-.card:hover { transform:translateY(-8px) scale(1.02);}
-.icon { font-size:35px;}
-.btn { margin-top:20px; padding:10px 20px; border-radius:10px; border:none; background:#ff4d6d; color:white; cursor:pointer;}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height: 100vh;
+}
+
+.header {
+  background: rgba(0,0,0,0.2);
+  padding: 20px;
+  text-align: center;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 40px 20px;
+  .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+}
+
+h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.85);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff1e4d;
+  transform: scale(1.05);
+}
+
 h1 { color:white; text-align:center;}
 </style>
 </head>
