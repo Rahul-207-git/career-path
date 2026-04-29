@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Compass</title>
+<style>
+body { margin:0; font-family:'Segoe UI'; background:linear-gradient(135deg,#8CC4CF,#4AA39E);}
+.header { background:linear-gradient(135deg,#2bc0e4,#5ee7df); padding:15px; text-align:center; color:white; font-size:28px; font-weight:bold;}
+.container { padding:40px;}
+.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:30px; justify-items:center;}
+.card { width:200px; min-height:220px; background:rgba(255,255,255,0.7); border-radius:20px; padding:18px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.2); cursor:pointer; transition:0.3s;}
+.card:hover { transform:translateY(-8px) scale(1.02);}
+.icon { font-size:35px;}
+.btn { margin-top:20px; padding:10px 20px; border-radius:10px; border:none; background:#ff4d6d; color:white; cursor:pointer;}
+h1 { color:white; text-align:center;}
+</style>
+</head>
+<body>
+<div class="header">Career Path</div>
+<div class="container">
+  <h1>Explore Your Career</h1>
+  <div id="app" class="grid"></div>
+</div>
+<script>
+let page="home";
+const careers=[
+{name:"After 10th",page:"10th",icon:"🏫"},
+{name:"After 12th",page:"12th",icon:"🎒"},
+{name:"Graduate",page:"graduate",icon:"🧑‍🎓"},
+{name:"Government",page:"govt",icon:"🏛️"},
+{name:"Other Careers",page:"other",icon:"🌐"},
+];
+const data={
+"10th":["Science","Commerce","Arts"],
+"12th":["Engineering","Medical","Degree"],
+"graduate":["Jobs","Higher Studies","Startups"],
+"govt":["UPSC","SSC","Banking"],
+"Science":["PCM","PCB"],
+"PCM":["Engineering"],
+"Engineering":["BTech"],
+"BTech":["CSE","IT","AI","ECE"]
+};
+function render(){
+const app=document.getElementById("app");
+if(page==="home"){
+app.innerHTML=careers.map(c=>`
+<div class="card" onclick="go('${c.page}')">
+<div class="icon">${c.icon}</div>
+<h3>${c.name}</h3>
+</div>`).join("");
+}else{
+const list=data[page]||[];
+app.innerHTML=list.map(item=>`
+<div class="card" onclick="go('${item}')">
+<h3>${item}</h3>
+</div>`).join("")+
+`<br><button class="btn" onclick="go('home')">← Back</button>`;
+}}
+function go(p){page=p;render();}
+render();
+</script>
+</body>
+</html>
