@@ -14,11 +14,25 @@ body {
 
 .header {
   background: rgba(0,0,0,0.2);
-  padding: 20px;
+  padding: 25px;
   text-align: center;
   color: white;
   font-size: 28px;
   font-weight: bold;
+  position: relative;
+}
+
+.github-link {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.github-link:hover {
+  color: #ff4d6d;
 }
 
 .container {
@@ -86,7 +100,10 @@ h1 { color:white; text-align:center;}
 </style>
 </head>
 <body>
-<div class="header">Career Path</div>
+<div class="header">
+  Career Path
+  <a href="https://github.com/Rahul-207-git" class="github-link" target="_blank">GitHub</a>
+</div>
 <div class="container">
   <h1>Explore Your Career</h1>
   <div id="app" class="grid"></div>
